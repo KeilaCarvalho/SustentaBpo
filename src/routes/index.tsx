@@ -2,10 +2,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import caseImg from "@/assets/case-meeting.jpg";
-import heroEntrepreneur from "@/assets/hero-entrepreneur.jpg";
 import heroVideo from "@/assets/hero-bg3.mp4.asset.json";
-import logoAsset from "@/assets/sustenta-logo-gold.png.asset.json";
-const logoRefined = logoAsset.url;
+import logoRefined from "@/assets/sustenta-s-dourado.png";
 
 const BASE_URL = "https://craft-your-finance.lovable.app";
 
@@ -16,13 +14,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A Sustenta BPO assume a operação financeira completa: contas a pagar, a receber, conciliação bancária e fluxo de caixa, com rotina diária.",
+          "A Sustenta BPO assume a operação financeira completa: contas a pagar e a receber, conciliação bancária, notas fiscais e fluxo de caixa, com rotina diária.",
       },
       { property: "og:title", content: "Sustenta BPO | Gestão Financeira Estratégica" },
       {
         property: "og:description",
         content:
-          "A Sustenta BPO assume a operação financeira completa: contas a pagar, a receber, conciliação bancária e fluxo de caixa, com rotina diária.",
+          "A Sustenta BPO assume a operação financeira completa: contas a pagar e a receber, conciliação bancária, notas fiscais e fluxo de caixa, com rotina diária.",
       },
       { property: "og:url", content: BASE_URL },
       { property: "og:image", content: `${BASE_URL}/og-image.jpg` },
@@ -41,7 +39,7 @@ const BRAND = "Sustenta BPO";
 const WHATSAPP =
   "https://wa.me/556282651121?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Sustenta%20BPO.";
 const CALENDAR_URL = "mailto:contato@sustentabpo.com.br?subject=Reuni%C3%A3o%20com%20a%20Sustenta BPO";
-const ORCAMENTO_URL = "#orcamento";
+const ORCAMENTO_URL = "#diagnostico";
 const WEB3FORMS_KEY = "46724494-dfa9-4a14-8ba4-029f5185b6a2";
 
 function Icon({ name, className = "" }: { name: string; className?: string }) {
@@ -163,25 +161,23 @@ function Nav() {
 
   return (
     <nav className="fixed top-0 inset-x-0 z-50 pt-3 sm:pt-4 md:pt-5 px-4 sm:px-6 lg:px-8 pointer-events-none">
-      <div className="pointer-events-auto max-w-[90rem] mx-auto h-16 md:h-20 flex items-center justify-between gap-3 px-6 sm:px-8 rounded-full bg-[#111827]/85 backdrop-blur-xl border border-ice-subtle shadow-float">
+      <div className="pointer-events-auto max-w-[90rem] mx-auto h-16 md:h-20 flex items-center justify-between gap-3 px-6 sm:px-8 rounded-full bg-[#0C1C46]/85 backdrop-blur-xl border border-ice-subtle shadow-float">
         <a href="#top" className="flex items-center gap-3 min-w-0">
           <img src={logoRefined} alt="Sustenta BPO" className="h-10 sm:h-12 w-auto shrink-0" />
-          <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#F5F5F5] truncate">{BRAND}</span>
+          <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#F4EFE4] truncate">{BRAND}</span>
         </a>
-        <ul className="hidden md:flex items-center gap-8 lg:gap-10 text-base text-[#F5F5F5]/75 font-medium">
+        <ul className="hidden md:flex items-center gap-8 lg:gap-10 text-base text-[#F4EFE4]/75 font-medium">
           {NAV_LINKS.map((l) => (
-            <li key={l.href}><a href={l.href} className="hover:text-[#F5F5F5] transition-colors">{l.label}</a></li>
+            <li key={l.href}><a href={l.href} className="hover:text-[#F4EFE4] transition-colors">{l.label}</a></li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex bg-[#C9A35B] hover:bg-[#F5F5F5] hover:text-[#111827] text-white text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-medium transition-colors whitespace-nowrap"
+            href={ORCAMENTO_URL}
+            className="hidden sm:inline-flex bg-[#CDA44E] hover:bg-[#F4EFE4] text-[#0C1C46] text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-medium transition-colors whitespace-nowrap"
           >
-            Falar com Especialista
+            Diagnóstico gratuito
           </a>
           <button
             type="button"
@@ -189,7 +185,7 @@ function Nav() {
             aria-expanded={open}
             aria-controls="mobile-drawer"
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-ice-strong text-[#F5F5F5] hover:border-[#C9A35B] hover:text-[#C9A35B] transition-colors"
+            className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-ice-strong text-[#F4EFE4] hover:border-[#CDA44E] hover:text-[#CDA44E] transition-colors"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               {open ? (
@@ -208,35 +204,35 @@ function Nav() {
         aria-hidden={!open}
         onClick={() => setOpen(false)}
       >
-        <div className="absolute inset-0 bg-[#111827]/70 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-[#0C1C46]/70 backdrop-blur-sm" />
       </div>
       <aside
         id="mobile-drawer"
         role="dialog"
         aria-modal="true"
         aria-label="Menu de navegação"
-        className={`md:hidden fixed top-0 right-0 z-50 h-full w-[82%] max-w-sm bg-[#111827] border-l border-ice-subtle shadow-lift pointer-events-auto transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`md:hidden fixed top-0 right-0 z-50 h-full w-[82%] max-w-sm bg-[#0C1C46] border-l border-ice-subtle shadow-lift pointer-events-auto transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between px-5 h-16 border-b border-ice-subtle">
-          <span className="font-display text-lg text-[#F5F5F5]">{BRAND}</span>
+          <span className="font-display text-lg text-[#F4EFE4]">{BRAND}</span>
           <button
             type="button"
             aria-label="Fechar menu"
             onClick={() => setOpen(false)}
-            className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-ice-strong text-[#F5F5F5] hover:border-[#C9A35B] hover:text-[#C9A35B]"
+            className="inline-flex items-center justify-center h-10 w-10 rounded-full border border-ice-strong text-[#F4EFE4] hover:border-[#CDA44E] hover:text-[#CDA44E]"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <line x1="6" y1="6" x2="18" y2="18" /><line x1="6" y1="18" x2="18" y2="6" />
             </svg>
           </button>
         </div>
-        <ul className="flex flex-col px-5 py-6 gap-1 text-[#F5F5F5]">
+        <ul className="flex flex-col px-5 py-6 gap-1 text-[#F4EFE4]">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block py-3 text-lg font-display border-b border-ice-subtle hover:text-[#C9A35B] transition-colors"
+                className="block py-3 text-lg font-display border-b border-ice-subtle hover:text-[#CDA44E] transition-colors"
               >
                 {l.label}
               </a>
@@ -245,13 +241,11 @@ function Nav() {
         </ul>
         <div className="px-5 pt-4 flex flex-col gap-3">
           <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={ORCAMENTO_URL}
             onClick={() => setOpen(false)}
-            className="text-center bg-[#C9A35B] hover:bg-[#F5F5F5] hover:text-[#111827] text-white text-sm px-5 py-3 rounded-full font-medium transition-colors"
+            className="text-center bg-[#CDA44E] hover:bg-[#F4EFE4] text-[#0C1C46] text-sm px-5 py-3 rounded-full font-medium transition-colors"
           >
-            Falar com Especialista
+            Diagnóstico gratuito
           </a>
         </div>
       </aside>
@@ -266,80 +260,10 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[#111827]"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#1B3D8B]"
     >
-      <img src={heroEntrepreneur} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
-      {/* Data Visualization Background — "Fluxo de Dados" layer */}
-      <div className="absolute inset-0 pointer-events-none opacity-20 hidden">
-        <div className="absolute inset-0 grid-lines opacity-40" />
-        <div className="absolute top-0 left-[15%] w-[1px] h-full bg-gradient-to-b from-transparent via-[#C9A35B]/30 to-transparent" />
-        <div className="absolute top-0 right-[25%] w-[1px] h-full bg-gradient-to-b from-transparent via-[#C9A35B]/20 to-transparent" />
-        <div className="absolute top-[30%] left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#C9A35B]/10 to-transparent" />
-      </div>
-
-      {/* Video layer (parallax) — tinted and blurred for a sophisticated "glassy" depth */}
-      <div
-        className="absolute inset-0 transition-transform duration-300 ease-out"
-        style={{
-          transform:
-            "translate3d(calc(var(--mx) * -15px), calc(var(--my) * -15px), 0) scale(1.05)",
-        }}
-      >
-        <video
-          src="https://assets.mixkit.co/videos/preview/mixkit-business-charts-on-a-tablet-screen-42589-large.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="hidden"
-          style={{
-            filter: "brightness(0.8) contrast(1.1) saturate(0.9)",
-          }}
-        />
-      </div>
-
-      {/* Aurora — redesigned for a more "liquid" financial feel */}
-      <div className="absolute inset-0 pointer-events-none aurora opacity-80 hidden" />
-
-      {/* Multi-layered scrims for depth and legibility */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#111827]/60 via-transparent to-[#111827]/90" />
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle at 30% 50%, rgba(201,163,91,0.08) 0%, transparent 60%)",
-        }}
-      />
-      <div className="absolute inset-0 backdrop-blur-[1px] pointer-events-none" />
-
-      {/* Floating particles/points representing "financial nodes" */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none hidden">
-        <div className="absolute top-[20%] left-[10%] w-1.5 h-1.5 rounded-full bg-[#C9A35B] opacity-40 blur-[1px] animate-pulse" />
-        <div className="absolute top-[60%] left-[40%] w-2 h-2 rounded-full bg-[#F5F5F5] opacity-20 blur-[2px] animate-pulse [animation-delay:1s]" />
-        <div className="absolute top-[40%] right-[15%] w-1.5 h-1.5 rounded-full bg-[#C9A35B] opacity-30 blur-[1px] animate-pulse [animation-delay:2s]" />
-      </div>
-
-
-      {/* Left-side readability scrim — only behind text */}
-      <div
-        className="absolute inset-0 pointer-events-none hidden md:block"
-        style={{
-          background:
-            "linear-gradient(to right, rgba(17,24,39,0.55) 0%, rgba(17,24,39,0.35) 30%, rgba(17,24,39,0.05) 55%, transparent 70%)",
-        }}
-      />
-      {/* Mobile scrim */}
-      <div
-        className="absolute inset-0 pointer-events-none md:hidden"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(17,24,39,0.4) 0%, rgba(17,24,39,0.15) 40%, rgba(17,24,39,0.55) 100%)",
-        }}
-      />
-
-
-
+      <div className="absolute inset-0 grid-lines pointer-events-none" />
+      <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute pointer-events-none opacity-[0.08] w-[70vw] max-w-[760px] -right-[12%] top-[12%]"><g stroke="#7CA2E6" strokeWidth="12" strokeLinecap="round"><line x1="50" y1="8" x2="50" y2="92" /><line x1="8" y1="50" x2="92" y2="50" /><line x1="20" y1="20" x2="80" y2="80" /><line x1="80" y1="20" x2="20" y2="80" /></g></svg>
 
       {/* Content */}
       <div
@@ -347,25 +271,22 @@ function Hero() {
       >
         <div className="col-span-4 md:col-span-12 lg:col-span-7 overflow-visible">
           <p className="eyebrow mb-5 sm:mb-6">
-            // BPO FINANCEIRO · OPERAÇÃO DIÁRIA
+            BPO FINANCEIRO · OPERAÇÃO DIÁRIA
           </p>
           <h1 className="display-xxl">
-            O financeiro da sua empresa não deveria depender <em className="italic text-[#C9A35B]">do seu tempo.</em>
+            O financeiro da sua empresa não deveria depender <em className="italic text-[#CDA44E]">do seu tempo.</em>
           </h1>
           <p className="mt-6 sm:mt-8 body-lg text-white/85 max-w-3xl">
-            Assumimos contas a pagar, contas a receber, conciliação bancária e fluxo de caixa. Você acompanha os números, aprova as decisões e volta a focar no crescimento da empresa.
+            Assumimos contas a pagar e a receber, conciliação bancária e emissão de notas fiscais. Você acompanha os números, aprova as decisões e volta a focar no crescimento da empresa.
           </p>
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap justify-start gap-3 sm:gap-4">
             <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group bg-[#C9A35B] hover:bg-[#111827] hover:text-[#C9A35B] text-white px-6 sm:px-10 py-3.5 sm:py-5 rounded-full text-button font-medium inline-flex items-center justify-center gap-2 transition-all duration-300 w-full sm:w-auto"
+              href={ORCAMENTO_URL}
+              className="group bg-[#CDA44E] hover:bg-[#F4EFE4] text-[#0C1C46] px-6 sm:px-10 py-3.5 sm:py-5 rounded-full text-button font-medium inline-flex items-center justify-center gap-2 transition-all duration-300 w-full sm:w-auto"
             >
-              Falar com Especialista
-              <Icon name="lucide:arrow-up-right" className="text-base group-hover:rotate-45 transition-transform" />
+              Quero meu diagnóstico gratuito
             </a>
-            <a href="#como-funciona" className="px-6 sm:px-8 py-3.5 sm:py-5 text-button font-medium text-white hover:text-[#C9A35B] transition-colors w-full sm:w-auto text-center">Entenda como funciona</a>
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="px-6 sm:px-8 py-3.5 sm:py-5 rounded-full border border-white/40 text-button font-medium text-white hover:bg-white hover:text-[#1B3D8B] transition-colors w-full sm:w-auto text-center">Falar no WhatsApp</a>
           </div>
 
         </div>
@@ -381,12 +302,11 @@ function WhatIs() {
     { icon: "lucide:arrow-up-right", label: "Contas a Pagar", desc: "Controle e execução, com agendamentos e baixas." },
     { icon: "lucide:arrow-down-left", label: "Contas a Receber", desc: "Lançamentos, acompanhamento e organização dos recebimentos." },
     { icon: "lucide:git-compare-arrows", label: "Conciliação Bancária", desc: "Conferência contínua dos extratos contra o sistema." },
-    { icon: "lucide:bar-chart-3", label: "Fluxo de Caixa Diário", desc: "Caixa atualizado todos os dias, com informação organizada para decisão." },
+    { icon: "lucide:file-text", label: "Notas Fiscais", desc: "Emissão das suas notas fiscais, no prazo e sem dor de cabeça." },
   ];
   return (
-    <section id="sobre" className="py-24 sm:py-32 lg:py-44 bg-[#111827] relative overflow-hidden">
+    <section id="sobre" className="py-24 sm:py-32 lg:py-44 bg-[#0C1C46] relative overflow-hidden">
       <div className="absolute inset-0 grid-lines opacity-30 pointer-events-none" />
-      <div className="absolute -top-40 right-0 w-[600px] h-[600px] glow-orange pointer-events-none" />
       <div id="fazemos" className="relative site-container site-grid" style={{ rowGap: "clamp(2.5rem, 5vw, 5rem)" }}>
         {/* Row 1 — Eyebrow above, headline left-aligned */}
         <div className="col-span-4 md:col-span-12 lg:col-span-10">
@@ -395,7 +315,7 @@ function WhatIs() {
           </p>
           <h2 className="display-xl text-white text-left">
             Operação financeira{" "}
-            <em className="italic text-[#C9A35B]">que funciona</em>{" "}
+            <em className="italic text-[#CDA44E]">que funciona</em>{" "}
             todos os dias.
           </h2>
         </div>
@@ -416,11 +336,11 @@ function WhatIs() {
               className="glass-card rounded-3xl p-6 sm:p-7 group hover:border-gold transition-all duration-500 hover:-translate-y-1"
             >
               <div className="flex items-baseline justify-between">
-                <Icon name={s.icon} className="text-3xl text-[#F5F5F5]" />
-                <span className="font-mono text-micro tracking-[0.3em] text-[#F5F5F5]/30">0{i + 1}</span>
+                <Icon name={s.icon} className="text-3xl text-[#F4EFE4]" />
+                <span className="font-mono text-micro tracking-[0.3em] text-[#F4EFE4]/30">0{i + 1}</span>
               </div>
-              <p className="mt-8 text-card-title text-[#F5F5F5]">{s.label}</p>
-              <p className="mt-2 text-sm text-[#F5F5F5]/50 leading-relaxed">{s.desc}</p>
+              <p className="mt-8 text-card-title text-[#F4EFE4]">{s.label}</p>
+              <p className="mt-2 text-sm text-[#F4EFE4]/50 leading-relaxed">{s.desc}</p>
             </div>
           ))}
         </div>
@@ -490,7 +410,7 @@ function SectionNav() {
             <span
               className={`text-micro font-mono uppercase tracking-[0.2em] transition-all duration-300 ${
                 isActive
-                  ? "text-[#C9A35B] translate-x-0 opacity-100"
+                  ? "text-[#CDA44E] translate-x-0 opacity-100"
                   : "text-white/50 translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
               }`}
             >
@@ -499,8 +419,8 @@ function SectionNav() {
             <span
               className={`block rounded-full transition-all duration-300 shrink-0 ${
                 isActive
-                  ? "w-3 h-3 bg-[#C9A35B] shadow-gold-glow"
-                  : "w-2 h-2 bg-[#C9A35B]/30 group-hover:bg-[#C9A35B]/60"
+                  ? "w-3 h-3 bg-[#CDA44E] shadow-gold-glow"
+                  : "w-2 h-2 bg-[#CDA44E]/30 group-hover:bg-[#CDA44E]/60"
               }`}
             />
           </a>
@@ -518,7 +438,7 @@ function Values() {
     { icon: "lucide:shield-check", title: "Processo com transparência", desc: "Escopo, rotina e responsabilidades definidos desde o início, sem promessas irreais." },
   ];
   return (
-    <section id="limites" className="py-24 sm:py-32 lg:py-44 bg-[#111827] relative">
+    <section id="limites" className="py-24 sm:py-32 lg:py-44 bg-[#0C1C46] relative">
       <div className="site-container site-grid" style={{ rowGap: "clamp(2.5rem, 5vw, 5rem)" }}>
         <div className="col-span-4 md:col-span-12 xl:col-start-4 xl:col-span-9">
           <p className="eyebrow mb-5 sm:mb-6 xl:text-right">
@@ -526,7 +446,7 @@ function Values() {
           </p>
           <h2 className="display-xl text-white xl:text-right">
             Seu financeiro organizado, com{" "}
-            <em className="italic text-[#C9A35B]">você no controle.</em>
+            <em className="italic text-[#CDA44E]">você no controle.</em>
           </h2>
         </div>
 
@@ -535,18 +455,18 @@ function Values() {
           {items.map((it, i) => (
             <div
               key={it.title}
-              className="glass-card rounded-3xl p-7 sm:p-8 lg:p-10 group hover:bg-[#C9A35B] hover:border-[#C9A35B] transition-all duration-500"
+              className="glass-card rounded-3xl p-7 sm:p-8 lg:p-10 group hover:bg-[#CDA44E] hover:border-[#CDA44E] transition-all duration-500"
             >
               <div className="flex items-center justify-between">
-                <Icon name={it.icon} className="text-4xl text-[#F5F5F5] group-hover:text-[#111827] transition-colors" />
-                <span className="font-mono text-micro tracking-[0.3em] text-[#F5F5F5]/40 group-hover:text-[#111827]/60">
+                <Icon name={it.icon} className="text-4xl text-[#F4EFE4] group-hover:text-[#0C1C46] transition-colors" />
+                <span className="font-mono text-micro tracking-[0.3em] text-[#F4EFE4]/40 group-hover:text-[#0C1C46]/60">
                   0{i + 1}
                 </span>
               </div>
-              <h3 className="mt-8 font-display text-xl sm:text-2xl text-[#F5F5F5] group-hover:text-[#111827] transition-colors leading-tight">
+              <h3 className="mt-8 font-display text-xl sm:text-2xl text-[#F4EFE4] group-hover:text-[#0C1C46] transition-colors leading-tight">
                 {it.title}
               </h3>
-              <p className="mt-3 text-sm text-[#F5F5F5]/50 group-hover:text-[#111827]/70 leading-relaxed transition-colors">
+              <p className="mt-3 text-sm text-[#F4EFE4]/50 group-hover:text-[#0C1C46]/70 leading-relaxed transition-colors">
                 {it.desc}
               </p>
             </div>
@@ -565,21 +485,20 @@ function Metrics() {
     { v: "Diário", l: "Contas a pagar e a receber organizadas" },
     { v: "Contínuo", l: "Conciliação bancária acompanhada" },
     { v: "Atualizado", l: "Fluxo de caixa todos os dias" },
-    { v: "Em sistema", l: "Rotina estruturada em sistema" },
+    { v: "Todo mês", l: "Números em dia para você decidir" },
   ];
   return (
-    <section id="resultados" className="py-24 sm:py-32 lg:py-44 bg-[#111827] text-white border-y border-white/5 relative overflow-hidden">
+    <section id="resultados" className="py-24 sm:py-32 lg:py-44 bg-[#1B3D8B] text-white relative overflow-hidden">
       <div className="absolute inset-0 grid-lines opacity-20 pointer-events-none" />
-      <div className="absolute -bottom-40 -left-40 w-[700px] h-[700px] glow-orange pointer-events-none" />
       <div className="relative site-container">
         <p className="eyebrow mb-12 lg:mb-16">// O QUE VOCÊ ENXERGA NA PRÁTICA</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 sm:gap-y-12 gap-x-6 lg:gap-x-10">
           {stats.map((s) => (
             <div key={s.l} className="group min-w-0 border-t border-ice-subtle pt-6 sm:pt-8">
-              <p className="display-lg text-[#F5F5F5]">
+              <p className="display-lg text-[#F4EFE4]">
                 {s.v}
               </p>
-              <p className="mt-4 text-xs font-mono uppercase tracking-[0.2em] text-[#F5F5F5]/50 leading-relaxed">
+              <p className="mt-4 text-xs font-mono uppercase tracking-[0.2em] text-[#F4EFE4]/50 leading-relaxed">
                 {s.l}
               </p>
             </div>
@@ -599,7 +518,7 @@ function Testimonials() {
     { q: "A operação financeira ocupa tempo demais da liderança e precisa de um processo confiável.", n: "Gestor sobrecarregado" },
   ];
   return (
-    <section id="para-quem" className="bg-[#111827] py-24 sm:py-32 lg:py-44 relative">
+    <section id="para-quem" className="bg-[#0C1C46] py-24 sm:py-32 lg:py-44 relative">
       <div className="site-container site-grid items-start" style={{ rowGap: "clamp(2.5rem, 5vw, 5rem)" }}>
         <div className="col-span-4 md:col-span-12 lg:col-span-5 lg:sticky lg:top-32">
           <p className="eyebrow mb-5 sm:mb-6">
@@ -607,7 +526,7 @@ function Testimonials() {
           </p>
           <h2 className="display-xl text-white">
             Para empresas que querem o{" "}
-            <em className="italic text-[#C9A35B]">financeiro</em>{" "}
+            <em className="italic text-[#CDA44E]">financeiro</em>{" "}
             funcionando todo dia.
           </h2>
         </div>
@@ -617,10 +536,10 @@ function Testimonials() {
               key={t.n}
               className="glass-card rounded-3xl p-5 sm:p-6 lg:p-8"
             >
-              <p className="text-quote text-[#F5F5F5]">
+              <p className="text-quote text-[#F4EFE4]">
                 {t.q}
               </p>
-              <p className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-ice-subtle font-mono text-micro sm:text-xs uppercase tracking-[0.2em] text-[#C9A35B]">{t.n}</p>
+              <p className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-ice-subtle font-mono text-micro sm:text-xs uppercase tracking-[0.2em] text-[#CDA44E]">{t.n}</p>
             </article>
           ))}
         </div>
@@ -660,7 +579,7 @@ function ProcessMedia() {
         preload="auto"
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${hover ? "opacity-100 scale-105" : "opacity-0"}`}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#111827] via-[#111827]/30 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0C1C46] via-[#0C1C46]/30 to-transparent" />
       <div className="absolute top-6 left-6 glass-card rounded-full px-4 py-2 font-mono text-micro uppercase tracking-[0.2em] text-white">
         Reunião · sem compromisso
       </div>
@@ -668,8 +587,8 @@ function ProcessMedia() {
         <p className="font-display text-2xl text-white max-w-xs leading-tight">
           Entendemos como sua operação financeira funciona hoje.
         </p>
-        <span className="pinwheel w-10 h-10 rounded-full border border-dashed border-[#C9A35B] flex items-center justify-center">
-          <span className="w-2 h-2 bg-[#C9A35B] rounded-full" />
+        <span className="pinwheel w-10 h-10 rounded-full border border-dashed border-[#CDA44E] flex items-center justify-center">
+          <span className="w-2 h-2 bg-[#CDA44E] rounded-full" />
         </span>
       </div>
     </div>
@@ -678,18 +597,18 @@ function ProcessMedia() {
 
 function Process() {
   const steps = [
-    { n: "01", t: "Diagnóstico", d: "Entendemos como a operação financeira funciona hoje e o nível de organização existente." },
+    { n: "01", t: "Diagnóstico gratuito", d: "Entendemos como a operação financeira funciona hoje e o nível de organização existente. Sem compromisso." },
     { n: "02", t: "Implantação", d: "Organizamos sistema, processos e rotina financeira dentro da operação." },
     { n: "03", t: "Execução diária", d: "Assumimos a operação financeira com execução diária e acompanhamento contínuo." },
     { n: "04", t: "Acompanhamento", d: "Mantemos o financeiro atualizado e alinhado com o gestor da empresa." },
   ];
   return (
-    <section id="como-funciona" className="py-24 sm:py-32 lg:py-44 bg-[#F5F5F5] text-[#111827]">
+    <section id="como-funciona" className="py-24 sm:py-32 lg:py-44 bg-[#F4EFE4] text-[#0C1C46]">
       <div className="site-container">
         <div className="max-w-4xl mb-16 lg:mb-24">
-          <p className="eyebrow text-[#C9A35B] mb-5">// 04 — COMO FUNCIONA</p>
-          <h2 className="display-xl text-[#111827]">
-            Um caminho simples, do primeiro contato ao <em className="italic text-[#C9A35B]">acompanhamento contínuo.</em>
+          <p className="eyebrow text-[#8A6A1F] mb-5">// 04 — COMO FUNCIONA</p>
+          <h2 className="display-xl text-[#1B3D8B]">
+            Um caminho simples, do primeiro contato ao <em className="italic text-[#8A6A1F]">acompanhamento contínuo.</em>
           </h2>
         </div>
 
@@ -701,20 +620,20 @@ function Process() {
           <div className="lg:col-span-7 xl:col-span-7 xl:col-start-6">
             <div className="relative space-y-16 sm:space-y-20">
               {/* Vertical line connector */}
-              <div className="absolute left-[1.375rem] top-8 bottom-8 w-[1px] bg-[#111827]/10" />
+              <div className="absolute left-[1.375rem] top-8 bottom-8 w-[1px] bg-[#0C1C46]/10" />
 
               {steps.map((s, idx) => (
                 <div key={s.n} className="relative pl-16 group">
                   {/* Step Number Circle */}
-                  <div className="absolute left-0 top-0 w-11 h-11 rounded-full bg-gradient-to-br from-[#C9A35B] to-[#B08A45] text-white flex items-center justify-center font-display text-lg shadow-lg z-10">
+                  <div className="absolute left-0 top-0 w-11 h-11 rounded-full bg-gradient-to-br from-[#CDA44E] to-[#8A6A1F] text-[#0C1C46] flex items-center justify-center font-display text-lg shadow-lg z-10">
                     {idx + 1}
                   </div>
                   
                   <div className="pt-1">
-                    <h3 className="font-display text-2xl sm:text-3xl text-[#111827] leading-tight mb-4 group-hover:text-[#C9A35B] transition-colors">
+                    <h3 className="font-display text-2xl sm:text-3xl text-[#0C1C46] leading-tight mb-4 group-hover:text-[#1B3D8B] transition-colors">
                       {s.t}
                     </h3>
-                    <p className="text-md sm:text-lg text-[#111827]/70 leading-relaxed max-w-xl">
+                    <p className="text-md sm:text-lg text-[#0C1C46]/70 leading-relaxed max-w-xl">
                       {s.d}
                     </p>
                   </div>
@@ -750,7 +669,7 @@ function QuoteForm() {
     }
 
     fd.append("access_key", WEB3FORMS_KEY);
-    fd.append("subject", `Novo pedido de orçamento — ${fd.get("nome") || "site"}`);
+    fd.append("subject", `Novo pedido de diagnóstico — ${fd.get("nome") || "site"}`);
     fd.append("from_name", "Site Sustenta BPO");
 
     try {
@@ -773,24 +692,24 @@ function QuoteForm() {
   }
 
   const inputCls =
-    "w-full bg-[#C9A35B]/5 border border-ice-subtle rounded-xl px-4 py-3 text-[#F5F5F5] placeholder-[#F5F5F5]/30 focus:outline-none focus:border-[#C9A35B] transition-colors";
-  const labelCls = "block text-xs font-mono uppercase tracking-[0.2em] text-[#F5F5F5]/60 mb-2";
+    "w-full bg-[#CDA44E]/5 border border-ice-subtle rounded-xl px-4 py-3 text-[#F4EFE4] placeholder-[#F4EFE4]/30 focus:outline-none focus:border-[#CDA44E] transition-colors";
+  const labelCls = "block text-xs font-mono uppercase tracking-[0.2em] text-[#F4EFE4]/60 mb-2";
 
   return (
-    <section id="orcamento" className="py-24 sm:py-32 lg:py-44 bg-[#111827] border-y border-white/5 relative overflow-hidden">
+    <section id="diagnostico" className="py-24 sm:py-32 lg:py-44 bg-[#0C1C46] border-y border-white/5 relative overflow-hidden">
       <div className="site-container max-w-3xl">
-        <p className="eyebrow text-[#C9A35B] mb-6 sm:mb-8">// SOLICITAR ORÇAMENTO</p>
+        <p className="eyebrow text-[#CDA44E] mb-6 sm:mb-8">// DIAGNÓSTICO GRATUITO</p>
         <h2 className="display-xl">
-          Conte pra gente o que <span className="text-[#C9A35B]">seu financeiro precisa.</span>
+          Comece com um <em className="italic text-[#CDA44E]">diagnóstico gratuito.</em>
         </h2>
         <p className="mt-6 body-lg text-white/70">
-          Preencha o formulário abaixo. Respondemos em até 1 dia útil com uma proposta sob medida.
+          Conte um pouco sobre a sua empresa. Respondemos em até 1 dia útil para marcar o diagnóstico, sem compromisso.
         </p>
 
         {status === "ok" ? (
-          <div className="mt-10 rounded-2xl border border-gold bg-[#C9A35B]/5 p-8">
+          <div className="mt-10 rounded-2xl border border-gold bg-[#CDA44E]/5 p-8">
             <div className="flex items-center gap-3 mb-3">
-              <Icon name="lucide:check-circle-2" className="text-2xl text-[#C9A35B]" />
+              <Icon name="lucide:check-circle-2" className="text-2xl text-[#CDA44E]" />
               <h3 className="text-xl font-semibold text-white">Pedido enviado!</h3>
             </div>
             <p className="text-white/70">
@@ -798,7 +717,7 @@ function QuoteForm() {
             </p>
             <button
               onClick={() => setStatus("idle")}
-              className="mt-6 text-sm text-[#C9A35B] hover:underline"
+              className="mt-6 text-sm text-[#CDA44E] hover:underline"
             >
               Enviar outro pedido
             </button>
@@ -830,12 +749,13 @@ function QuoteForm() {
                 id="servico"
                 name="servico"
                 required
-                className={`${inputCls} [&>option]:bg-[#111827] [&>option]:text-white max-w-full truncate`}
+                className={`${inputCls} [&>option]:bg-[#0C1C46] [&>option]:text-white max-w-full truncate`}
               >
                 <option value="" disabled>Selecione…</option>
                 <option value="BPO Financeiro completo">BPO Financeiro completo</option>
                 <option value="Contas a pagar / a receber">Contas a pagar / a receber</option>
                 <option value="Conciliação bancária">Conciliação bancária</option>
+                <option value="Notas fiscais">Notas fiscais</option>
                 <option value="Fluxo de caixa e relatórios">Fluxo de caixa e relatórios</option>
                 <option value="Diagnóstico / consultoria">Diagnóstico / consultoria</option>
                 <option value="Outro">Outro</option>
@@ -856,7 +776,7 @@ function QuoteForm() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="bg-[#C9A35B] hover:bg-[#111827] hover:text-[#C9A35B] text-white px-10 py-5 rounded-full text-base font-medium tracking-wide transition-colors inline-flex items-center justify-center gap-3 w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
+                className="bg-[#CDA44E] hover:bg-[#F4EFE4] text-[#0C1C46] px-10 py-5 rounded-full text-base font-medium tracking-wide transition-colors inline-flex items-center justify-center gap-3 w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {status === "sending" ? (
                   <>
@@ -866,7 +786,7 @@ function QuoteForm() {
                 ) : (
                   <>
                     <Icon name="lucide:send" className="text-lg" />
-                    Enviar pedido de orçamento
+                    Pedir diagnóstico gratuito
                   </>
                 )}
               </button>
@@ -885,19 +805,13 @@ function FinalCTA() {
   return (
     <section
       id="agendar"
-      className="relative bg-[#111827] text-white py-28 sm:py-40 lg:py-52 overflow-hidden"
+      className="relative bg-[#1B3D8B] text-white py-28 sm:py-40 lg:py-52 overflow-hidden"
     >
-      <img
-        src={heroEntrepreneur}
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-40"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#111827]/80 via-[#111827]/50 to-[#111827]" />
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(800px_circle_at_50%_50%,rgba(201,163,91,0.20),transparent_60%)]" />
+      <div className="absolute inset-0 grid-lines pointer-events-none" />
       <div className="relative site-container max-w-5xl">
-        <p className="eyebrow text-[#C9A35B] mb-6 sm:mb-8">// PRÓXIMO PASSO</p>
+        <p className="eyebrow mb-6 sm:mb-8">// PRÓXIMO PASSO</p>
         <h2 className="display-xl max-w-4xl">
-          Seu financeiro pode rodar assim <span className="text-[#C9A35B]">todos os dias.</span>
+          Seu financeiro pode rodar assim <em className="italic text-[#CDA44E]">todos os dias.</em>
         </h2>
         <p className="mt-8 sm:mt-10 body-lg text-white/80 max-w-2xl">
           Cada mês sem rotina financeira é decisão tomada sem dado atualizado, conciliação atrasada e dinheiro que você só descobre que faltou depois. Isso tem custo e ele só cresce enquanto ninguém assume a operação.
@@ -907,7 +821,7 @@ function FinalCTA() {
             href={WHATSAPP}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#C9A35B] hover:bg-[#111827] hover:text-[#C9A35B] text-white px-10 sm:px-12 py-5 sm:py-6 rounded-full text-base font-medium tracking-wide transition-colors inline-flex items-center justify-center gap-3 w-full sm:w-auto"
+            className="bg-[#CDA44E] hover:bg-[#F4EFE4] text-[#0C1C46] px-10 sm:px-12 py-5 sm:py-6 rounded-full text-base font-medium tracking-wide transition-colors inline-flex items-center justify-center gap-3 w-full sm:w-auto"
           >
             <Icon name="lucide:message-circle" className="text-lg" />
             Falar com Especialista
@@ -922,37 +836,37 @@ function FinalCTA() {
 /* ---------- Footer ---------- */
 function Footer() {
   return (
-    <footer className="bg-[#111827] text-[#F5F5F5]/60 py-20 border-t border-ice-subtle">
+    <footer className="bg-[#0C1C46] text-[#F4EFE4]/60 py-20 border-t border-ice-subtle">
       <div className="site-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="sm:col-span-2">
           <div className="flex items-center gap-3">
             <img src={logoRefined} alt="Sustenta BPO" className="h-11 w-auto shrink-0" />
-            <span className="font-display text-xl font-bold tracking-tight text-[#F5F5F5]">{BRAND}</span>
+            <span className="font-display text-xl font-bold tracking-tight text-[#F4EFE4]">{BRAND}</span>
           </div>
           <p className="mt-4 text-sm max-w-2xl">
             BPO Financeiro com rotina diária, organização em sistema e execução contínua.
           </p>
         </div>
         <div>
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#F5F5F5]/40 mb-4">Navegar</p>
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#F4EFE4]/40 mb-4">Navegar</p>
           <ul className="space-y-2 text-sm">
-            <li><a href="#sobre" className="hover:text-[#C9A35B]">Sobre</a></li>
-            <li><a href="#fazemos" className="hover:text-[#C9A35B]">O que fazemos</a></li>
-            <li><a href="#como-funciona" className="hover:text-[#C9A35B]">Como funciona</a></li>
-            <li><a href="#para-quem" className="hover:text-[#C9A35B]">Para quem é</a></li>
-            <li><a href="#agendar" className="hover:text-[#C9A35B]">Contato</a></li>
+            <li><a href="#sobre" className="hover:text-[#CDA44E]">Sobre</a></li>
+            <li><a href="#fazemos" className="hover:text-[#CDA44E]">O que fazemos</a></li>
+            <li><a href="#como-funciona" className="hover:text-[#CDA44E]">Como funciona</a></li>
+            <li><a href="#para-quem" className="hover:text-[#CDA44E]">Para quem é</a></li>
+            <li><a href="#agendar" className="hover:text-[#CDA44E]">Contato</a></li>
           </ul>
         </div>
         <div>
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#F5F5F5]/40 mb-4">Contato</p>
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#F4EFE4]/40 mb-4">Contato</p>
           <ul className="space-y-2 text-sm">
-            <li><a href={WHATSAPP} className="hover:text-[#C9A35B]">WhatsApp</a></li>
-            <li><a href={ORCAMENTO_URL} className="hover:text-[#C9A35B]">Solicitar Orçamento</a></li>
-            <li><a href="mailto:contato@sustentabpo.com.br" className="hover:text-[#C9A35B] break-all">contato@sustentabpo.com.br</a></li>
+            <li><a href={WHATSAPP} className="hover:text-[#CDA44E]">WhatsApp</a></li>
+            <li><a href={ORCAMENTO_URL} className="hover:text-[#CDA44E]">Diagnóstico gratuito</a></li>
+            <li><a href="mailto:contato@sustentabpo.com.br" className="hover:text-[#CDA44E] break-all">contato@sustentabpo.com.br</a></li>
           </ul>
         </div>
       </div>
-      <div className="site-container mt-12 sm:mt-16 pt-6 border-t border-ice-subtle text-xs font-mono text-[#F5F5F5]/40 flex flex-col sm:flex-row gap-3 sm:justify-between">
+      <div className="site-container mt-12 sm:mt-16 pt-6 border-t border-ice-subtle text-xs font-mono text-[#F4EFE4]/40 flex flex-col sm:flex-row gap-3 sm:justify-between">
         <span>© {new Date().getFullYear()} {BRAND}</span>
         <span>// SISTEMA OPERACIONAL</span>
       </div>

@@ -81,15 +81,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "A Sustenta BPO assume a operação financeira completa: contas a pagar, a receber, conciliação bancária e fluxo de caixa, com rotina diária.",
+          "A Sustenta BPO assume a operação financeira completa: contas a pagar e a receber, conciliação bancária, notas fiscais e fluxo de caixa, com rotina diária.",
       },
       { property: "og:site_name", content: "Sustenta BPO" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: "Sustenta BPO | Gestão Financeira Estratégica" },
       { name: "twitter:title", content: "Sustenta BPO | Gestão Financeira Estratégica" },
-      { property: "og:description", content: "A Sustenta BPO assume a operação financeira completa: contas a pagar, a receber, conciliação bancária e fluxo de caixa, com rotina diária." },
-      { name: "twitter:description", content: "A Sustenta BPO assume a operação financeira completa: contas a pagar, a receber, conciliação bancária e fluxo de caixa, com rotina diária." },
+      { property: "og:description", content: "A Sustenta BPO assume a operação financeira completa: contas a pagar e a receber, conciliação bancária, notas fiscais e fluxo de caixa, com rotina diária." },
+      { name: "twitter:description", content: "A Sustenta BPO assume a operação financeira completa: contas a pagar e a receber, conciliação bancária, notas fiscais e fluxo de caixa, com rotina diária." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2c86ef9f-c053-4c38-bf94-257d681d3ac0/id-preview-4bff24e8--c51dd819-780b-4ae2-bc9a-69807587e8fd.lovable.app-1783390919424.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2c86ef9f-c053-4c38-bf94-257d681d3ac0/id-preview-4bff24e8--c51dd819-780b-4ae2-bc9a-69807587e8fd.lovable.app-1783390919424.png" },
     ],
@@ -99,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@1,400;1,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
       },
     ],
     scripts: [
