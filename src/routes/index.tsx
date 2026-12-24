@@ -2,10 +2,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import caseImg from "@/assets/case-meeting.jpg";
-import heroVideo from "@/assets/hero-bg3.mp4.asset.json";
+import heroVideo from "@/assets/reuniao.mp4";
 import logoRefined from "@/assets/sustenta-s-dourado.png";
 
-const BASE_URL = "https://craft-your-finance.lovable.app";
+const BASE_URL = "https://sustentabpo.com.br";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -572,7 +572,7 @@ function ProcessMedia() {
       />
       <video
         ref={vRef}
-        src={heroVideo.url}
+        src={heroVideo}
         muted
         loop
         playsInline

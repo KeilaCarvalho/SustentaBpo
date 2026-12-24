@@ -10,7 +10,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -38,7 +37,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    console.error(error);
   }, [error]);
 
   return (
@@ -90,8 +89,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "Sustenta BPO | Gestão Financeira Estratégica" },
       { property: "og:description", content: "A Sustenta BPO assume a operação financeira completa: contas a pagar e a receber, conciliação bancária, notas fiscais e fluxo de caixa, com rotina diária." },
       { name: "twitter:description", content: "A Sustenta BPO assume a operação financeira completa: contas a pagar e a receber, conciliação bancária, notas fiscais e fluxo de caixa, com rotina diária." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2c86ef9f-c053-4c38-bf94-257d681d3ac0/id-preview-4bff24e8--c51dd819-780b-4ae2-bc9a-69807587e8fd.lovable.app-1783390919424.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2c86ef9f-c053-4c38-bf94-257d681d3ac0/id-preview-4bff24e8--c51dd819-780b-4ae2-bc9a-69807587e8fd.lovable.app-1783390919424.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -113,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Sustenta BPO",
-          url: "https://craft-your-finance.lovable.app",
+          url: "https://sustentabpo.com.br",
           description:
             "Terceirização das rotinas financeiras para micro e pequenos empreendedores: contas a pagar, a receber, conciliação bancária e fluxo de caixa.",
           sameAs: [],
